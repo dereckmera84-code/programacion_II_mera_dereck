@@ -1,0 +1,3 @@
+python odoo/odoo-bin --config=odoo-dev.conf -u equipo_prestamos -d odoo19_dev --stop-after-init
+
+modelos y seguridad en Odoo
