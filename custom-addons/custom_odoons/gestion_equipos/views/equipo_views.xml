@@ -1,0 +1,61 @@
+<odoo>
+    <data>
+        <record id="view_equipo_prestamos_equipo_list" model="ir.ui.view">
+            <field name="name">equipo.prestamos.equipo.list</field>
+            <field name="model">equipo.prestamos.equipo</field>
+            <field name="arch" type="xml">
+                <list string="Equipos"
+                      decoration-success="estado == 'disponible'"
+                      decoration-warning="estado == 'mantenimiento'"
+                      decoration-muted="estado == 'prestado'"
+                      multi_edit="1">
+                    <field name="codigo" optional="show"/>
+                    <field name="name"/>
+                    <field name="categoria" optional="hide"/>
+                    <field name="estado" widget="badge"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_equipo_prestamos_equipo_form" model="ir.ui.view">
+            <field name="name">equipo.prestamos.equipo.form</field>
+            <field name="model">equipo.prestamos.equipo</field>
+            <field name="arch" type="xml">
+                <form string="Equipo">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="codigo"/>
+                            </group>
+                            <group>
+                                <field name="categoria"/>
+                                <field name="estado"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Observaciones">
+                                <field name="observaciones"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_equipo_prestamos_equipo" model="ir.actions.act_window">
+            <field name="name">Equipos</field>
+            <field name="res_model">equipo.prestamos.equipo</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <menuitem id="menu_gestion_equipos_root"
+                  name="Gestión de Equipos"
+                  sequence="10"/>
+        <menuitem id="menu_equipo_prestamos"
+                  name="Equipos"
+                  parent="menu_gestion_equipos_root"
+                  action="action_equipo_prestamos_equipo"
+                  sequence="10"/>
+    </data>
+</odoo>

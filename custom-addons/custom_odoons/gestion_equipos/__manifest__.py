@@ -23,6 +23,9 @@ Long description of module's purpose
     'data': [
         'security/ir.model.access.csv',
         'views/views.xml',
+        'views/equipo_views.xml',
+        'views/marca_viewa.xml',
+        'views/etiqueta_viewa.xml',
         'views/templates.xml',
     ],
     # only loaded in demonstration mode
