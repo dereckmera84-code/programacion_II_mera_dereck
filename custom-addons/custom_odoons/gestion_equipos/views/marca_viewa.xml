@@ -1,0 +1,43 @@
+<odoo>
+    <data>
+        <record id="view_equipo_marcas_list" model="ir.ui.view">
+            <field name="name">equipo.marcas.list</field>
+            <field name="model">equipo.marcas</field>
+            <field name="arch" type="xml">
+                <list string="Marcas" multi_edit="1">
+                    <field name="name"/>
+                    <field name="codigo"/>
+                    <field name="descripcion"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_equipo_marcas_form" model="ir.ui.view">
+            <field name="name">equipo.marcas.form</field>
+            <field name="model">equipo.marcas</field>
+            <field name="arch" type="xml">
+                <form string="Marca">
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="codigo"/>
+                            <field name="descripcion"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_equipo_marcas" model="ir.actions.act_window">
+            <field name="name">Marcas</field>
+            <field name="res_model">equipo.marcas</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <menuitem id="menu_equipo_marcas"
+                  name="Marcas"
+                  parent="menu_gestion_equipos_root"
+                  action="action_equipo_marcas"
+                  sequence="30"/>
+    </data>
+</odoo>

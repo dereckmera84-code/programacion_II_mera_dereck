@@ -1,0 +1,41 @@
+<odoo>
+    <data>
+        <record id="view_equipo_prestamos_etiqueta_list" model="ir.ui.view">
+            <field name="name">equipo.prestamos.etiqueta.list</field>
+            <field name="model">equipo.prestamos.etiqueta</field>
+            <field name="arch" type="xml">
+                <list string="Etiquetas" multi_edit="1">
+                    <field name="name"/>
+                    <field name="descripcion"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_equipo_prestamos_etiqueta_form" model="ir.ui.view">
+            <field name="name">equipo.prestamos.etiqueta.form</field>
+            <field name="model">equipo.prestamos.etiqueta</field>
+            <field name="arch" type="xml">
+                <form string="Etiqueta">
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="descripcion"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_equipo_prestamos_etiqueta" model="ir.actions.act_window">
+            <field name="name">Etiquetas</field>
+            <field name="res_model">equipo.prestamos.etiqueta</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <menuitem id="menu_equipo_prestamos_etiqueta"
+                  name="Etiquetas"
+                  parent="menu_gestion_equipos_root"
+                  action="action_equipo_prestamos_etiqueta"
+                  sequence="20"/>
+    </data>
+</odoo>
